@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>БролДетейл — Детейлинг, химчистка и удаление запахов в Челябинске</title>
+  <meta name="description" content="Детейлинг, химчистка салона, полировка кузова, озонирование и сухой туман в Челябинске. Точная оценка по фото в Telegram за 10 минут.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F4F3EE;
+      --surface: #FFFFFF;
+      --surface-alt: #ECEAE2;
+      --ink: #141517;
+      --ink-muted: #555960;
+      --border: #D6D4CA;
+      --border-dark: #2A2C31;
+      --dark-bg: #141517;
+      --dark-surface: #1D1F23;
+      --dark-ink: #F4F3EE;
+      --dark-muted: #A4A8B0;
+      --accent: #D9551E;
+      --accent-hover: #BD4615;
+      --radius: 6px;
+      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(244, 243, 238, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+
+    .brand-city {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .nav a:hover {
+      color: var(--ink);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header-phone {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .header-phone:hover {
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius);
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-sm {
+      padding: 9px 14px;
+      font-size: 13px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .btn-dark:hover {
+      background: #2A2C31;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .btn-ghost-dark {
+      background: transparent;
+      border-color: #3D4047;
+      color: var(--dark-ink);
+    }
+
+    .btn-ghost-dark:hover {
+      border-color: #FFFFFF;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 64px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 4.4vw, 52px);
+      font-weight: 800;
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    .hero-lead {
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .fact-val {
+      font-family: var(--mono);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .fact-label {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+
+    /* Calculator Card */
+    .calc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .calc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .calc-title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .calc-sub {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .calc-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .seg-btn {
+      padding: 9px 8px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--bg);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .service-checks {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .check-row:hover {
+      border-color: #9E9B8F;
+    }
+
+    .check-row.checked {
+      background: #FFF6F2;
+      border-color: var(--accent);
+    }
+
+    .check-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .check-box {
+      width: 17px;
+      height: 17px;
+      border: 1.5px solid #9E9B8F;
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: #FFFFFF;
+    }
+
+    .check-row.checked .check-box {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .check-row.checked .check-box::after {
+      content: "";
+      width: 9px;
+      height: 5px;
+      border-left: 2px solid #FFFFFF;
+      border-bottom: 2px solid #FFFFFF;
+      transform: rotate(-45deg) translateY(-1px);
+    }
+
+    .check-price {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .calc-result {
+      padding: 16px;
+      background: var(--dark-bg);
+      color: var(--dark-ink);
+      border-radius: 4px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .res-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--dark-muted);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .res-price {
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .res-time {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--dark-muted);
+      text-align: right;
+    }
+
+    .calc-submit {
+      width: 100%;
+    }
+
+    .calc-note {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    /* Sections */
+    .section {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-dark {
+      background: var(--dark-bg);
+      color: var(--dark-ink);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .section-desc {
+      max-width: 440px;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    .section-dark .section-desc {
+      color: var(--dark-muted);
+    }
+
+    /* Price groups */
+    .price-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .price-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .price-block-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 22px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .price-block-head h3 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .price-block-tag {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .price-row {
+      display: grid;
+      grid-template-columns: 1.6fr 0.7fr 0.6fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .price-row:last-child {
+      border-bottom: none;
+    }
+
+    .srv-name {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .srv-desc {
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .srv-time {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .srv-price {
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .srv-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .srv-link:hover {
+      text-decoration: underline;
+    }
+
+    .price-footnote {
+      margin-top: 18px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* Odor expertise (dark section) */
+    .odor-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .odor-card {
+      background: var(--dark-surface);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .odor-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .odor-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .odor-card p {
+      font-size: 14px;
+      color: var(--dark-muted);
+      line-height: 1.55;
+    }
+
+    /* Works placeholders */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .work-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .work-media {
+      height: 210px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+      background-image: radial-gradient(#C8C6BC 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    .work-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      color: var(--ink-muted);
+    }
+
+    .work-placeholder-txt {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      background: var(--surface);
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      max-width: 280px;
+    }
+
+    .work-body {
+      padding: 18px 20px;
+    }
+
+    .work-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .work-meta {
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    /* Process */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .step-num {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .step-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 820px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .faq-item summary {
+      padding: 18px 22px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-plus {
+      font-family: var(--mono);
+      font-size: 18px;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] .faq-plus {
+      transform: rotate(45deg);
+      color: var(--accent);
+    }
+
+    .faq-answer {
+      padding: 0 22px 18px;
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    /* Contacts */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .contact-box {
+      background: var(--dark-surface);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .contact-row-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--dark-muted);
+      margin-bottom: 4px;
+    }
+
+    .contact-row-val {
+      font-size: 18px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .contact-row-val a:hover {
+      color: var(--accent);
+    }
+
+    .contact-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .quick-form {
+      background: var(--dark-surface);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .quick-form h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .quick-form p {
+      font-size: 14px;
+      color: var(--dark-muted);
+      margin-bottom: 20px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--dark-muted);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      background: #141517;
+      border: 1px solid #353840;
+      border-radius: 4px;
+      color: #FFFFFF;
+      font-family: var(--sans);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 82px;
+    }
+
+    /* Footer */
+    .footer {
+      background: #0E0F11;
+      color: var(--dark-muted);
+      padding: 28px 0;
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .nav {
+        display: none;
+      }
+      .hero-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .odor-grid {
+        grid-template-columns: 1fr;
+      }
+      .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .price-row {
+        grid-template-columns: 1fr auto;
+        gap: 8px 16px;
+      }
+      .srv-time {
+        grid-column: 1 / 2;
+      }
+      .srv-link {
+        grid-column: 2 / 3;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header-phone {
+        display: none;
+      }
+      .hero {
+        padding: 36px 0 44px;
+      }
+      .section {
+        padding: 48px 0;
+      }
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .hero-facts {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .works-grid,
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+      .seg-group {
+        grid-template-columns: 1fr;
+      }
+      .calc-card {
+        padding: 18px;
+      }
+      .price-row {
+        grid-template-columns: 1fr;
+        padding: 16px;
+      }
+      .srv-link {
+        grid-column: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-name">БролДетейл</span>
+        <span class="brand-city">Челябинск</span>
+      </a>
+
+      <nav class="nav">
+        <a href="#prices">Услуги и цены</a>
+        <a href="#odors">Удаление запахов</a>
+        <a href="#works">Работы</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+79514512588" class="header-phone">+7 (951) 451-25-88</a>
+        <a href="https://t.me/zhuk1313" target="_blank" rel="noopener" class="btn btn-dark btn-sm">Написать в TG</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Челябинск · Детейлинг · Озон и сухой туман</div>
+          <h1>Химчистка, полировка и удаление запахов в салоне</h1>
+          <p class="hero-lead">
+            Убираем въевшийся табак, сырость, запахи животных и пролитых продуктов озоном и сухим туманом. Чистим салоны, полируем кузов и фары. Цену называем сразу по фото в Telegram и не меняем при выдаче.
+          </p>
+
+          <div class="hero-cta">
+            <a href="https://t.me/zhuk1313" target="_blank" rel="noopener" class="btn btn-primary">Оценить по фото в Telegram</a>
+            <a href="#prices" class="btn btn-outline">Смотреть прайс</a>
+          </div>
+
+          <div class="hero-facts">
+            <div>
+              <div class="fact-val">5.0 в 2ГИС</div>
+              <div class="fact-label">Реальная карточка студии, можно почитать отзывы</div>
+            </div>
+            <div>
+              <div class="fact-val">От 40 минут</div>
+              <div class="fact-label">Озонирование или сухой туман делаем в день обращения</div>
+            </div>
+            <div>
+              <div class="fact-val">Оплата по факту</div>
+              <div class="fact-label">Сначала принимаете машину при нормальном свете</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Estimator -->
+        <div class="calc-card" id="calculator">
+          <div class="calc-head">
+            <div class="calc-title">Быстрый расчёт</div>
+            <div class="calc-sub">Без звонков</div>
+          </div>
+
+          <span class="calc-label">1. Класс автомобиля</span>
+          <div class="seg-group" id="carClassGroup">
+            <button type="button" class="seg-btn active" data-mult="1" data-name="Седан / хэтчбек">Седан / хэтч</button>
+            <button type="button" class="seg-btn" data-mult="1.15" data-name="Кроссовер">Кроссовер</button>
+            <button type="button" class="seg-btn" data-mult="1.3" data-name="Внедорожник">Внедорожник</button>
+          </div>
+
+          <span class="calc-label">2. Что нужно сделать</span>
+          <div class="service-checks" id="serviceChecks">
+            <div class="check-row checked" data-id="ozone" data-name="Озонирование салона" data-price="1500" data-hours="1">
+              <div class="check-left">
+                <span class="check-box"></span>
+                <span>Озонирование (запахи + кондей)</span>
+              </div>
+              <span class="check-price">от 1 500 ₽</span>
+            </div>
+
+            <div class="check-row" data-id="fog" data-name="Сухой туман" data-price="1200" data-hours="1">
+              <div class="check-left">
+                <span class="check-box"></span>
+                <span>Обработка сухим туманом</span>
+              </div>
+              <span class="check-price">от 1 200 ₽</span>
+            </div>
+
+            <div class="check-row" data-id="chem" data-name="Полная химчистка салона" data-price="8500" data-hours="8">
+              <div class="check-left">
+                <span class="check-box"></span>
+                <span>Полная химчистка салона</span>
+              </div>
+              <span class="check-price">от 8 500 ₽</span>
+            </div>
+
+            <div class="check-row" data-id="local" data-name="Локальная химчистка" data-price="2000" data-hours="2">
+              <div class="check-left">
+                <span class="check-box"></span>
+                <span>Локальная чистка (сиденье / пятно)</span>
+              </div>
+              <span class="check-price">от 2 000 ₽</span>
+            </div>
+
+            <div class="check-row" data-id="polish" data-name="Полировка кузова" data-price="12000" data-hours="10">
+              <div class="check-left">
+                <span class="check-box"></span>
+                <span>Полировка кузова</span>
+              </div>
+              <span class="check-price">от 12 000 ₽</span>
+            </div>
+
+            <div class="check-row" data-id="lights" data-name="Полировка фар" data-price="2000" data-hours="1">
+              <div class="check-left">
+                <span class="check-box"></span>
+                <span>Полировка фар (пара)</span>
+              </div>
+              <span class="check-price">от 2 000 ₽</span>
+            </div>
+          </div>
+
+          <div class="calc-result">
+            <div>
+              <div class="res-label">Ориентир по цене</div>
+              <div class="res-price" id="calcPrice">от 1 500 ₽</div>
+            </div>
+            <div class="res-time" id="calcTime">~ 1 час</div>
+          </div>
+
+          <a href="https://t.me/zhuk1313" target="_blank" rel="noopener" class="btn btn-primary calc-submit" id="calcSubmitBtn">
+            Отправить расчёт в Telegram
+          </a>
+
+          <p class="calc-note">
+            Откроется чат с @zhuk1313 и готовым текстом. Киньте туда пару фото, чтобы уточнить цену.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prices -->
+    <section class="section" id="prices">
+      <div class="container">
+        <div class="section-head">
+          <h2>Услуги и ориентиры по ценам</h2>
+          <p class="section-desc">
+            Цены черновые, для примера структуры. Подставим ваш реальный прайс перед запуском.
+          </p>
+        </div>
+
+        <div class="price-groups">
+          <!-- Group 1: Odors -->
+          <div class="price-block">
+            <div class="price-block-head">
+              <h3>Удаление запахов и антибактериальная обработка</h3>
+              <span class="price-block-tag">Профильное направление</span>
+            </div>
+
+            <div class="price-row">
+              <div>
+                <div class="srv-name">Озонирование салона и кондиционера</div>
+                <div class="srv-desc">Убираем запах табака, сырости, затхлости из печки, следы животных. Озон разрушает бактерии и грибок в испарителе.</div>
+              </div>
+              <div class="srv-time">40–60 мин</div>
+              <div class="srv-price">от 1 500 ₽</div>
+              <a href="https://t.me/zhuk1313?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%BE%D0%B7%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%81%D0%B0%D0%BB%D0%BE%D0%BD%D0%B0" target="_blank" rel="noopener" class="srv-link">Записаться →</a>
+            </div>
+
+            <div class="price-row">
+              <div>
+                <div class="srv-name">Обработка сухим туманом</div>
+                <div class="srv-desc">Проникает в стыки пластика, обивку и потолок. Не оставляет разводов и влаги, убирает остаточный запах после чистки.</div>
+              </div>
+              <div class="srv-time">40 мин</div>
+              <div class="srv-price">от 1 200 ₽</div>
+              <a href="https://t.me/zhuk1313?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D1%81%D1%83%D1%85%D0%BE%D0%B9%20%D1%82%D1%83%D0%BC%D0%B0%D0%BD" target="_blank" rel="noopener" class="srv-link">Записаться →</a>
+            </div>
+
+            <div class="price-row">
+              <div>
+                <div class="srv-name">Комплекс «После курящего владельца»</div>
+                <div class="srv-desc">Химчистка потолка, сидений и пластика от жёлтого налёта + озонирование + сухой туман. Чтобы в салоне реально стало легче дышать.</div>
+              </div>
+              <div class="srv-time">1 день</div>
+              <div class="srv-price">от 10 500 ₽</div>
+              <a href="https://t.me/zhuk1313?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%BD%D1%83%D0%B6%D0%BD%D0%BE%20%D1%83%D0%B1%D1%80%D0%B0%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BF%D0%B0%D1%85%20%D1%81%D0%B8%D0%B3%D0%B0%D1%80%D0%B5%D1%82%20%D0%B2%20%D1%81%D0%B0%D0%BB%D0%BE%D0%BD%D0%B5" target="_blank" rel="noopener" class="srv-link">Уточнить →</a>
+            </div>
+          </div>
+
+          <!-- Group 2: Interior -->
+          <div class="price-block">
+            <div class="price-block-head">
+              <h3>Химчистка и детейлинг салона</h3>
+              <span class="price-block-tag">Кожа, ткань, алькантара</span>
+            </div>
+
+            <div class="price-row">
+              <div>
+                <div class="srv-name">Полная химчистка салона</div>
+                <div class="srv-desc">Потолок, сиденья, ремни, ковролин, багажник, дверные карты, дефлекторы и проёмы. После работы полностью просушиваем салон.</div>
+              </div>
+              <div class="srv-time">1 день</div>
+              <div class="srv-price">от 8 500 ₽</div>
+              <a href="https://t.me/zhuk1313?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%BF%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D0%BF%D0%BE%20%D0%BF%D0%BE%D0%BB%D0%BD%D0%BE%D0%B9%20%D1%85%D0%B8%D0%BC%D1%87%D0%B8%D1%81%D1%82%D0%BA%D0%B5" target="_blank" rel="noopener" class="srv-link">Записаться →</a>
+            </div>
+
+            <div class="price-row">
+              <div>
+                <div class="srv-name">Локальная чистка элементов</div>
+                <div class="srv-desc">Одно сиденье, задний диван, пятно от кофе или еды, засаленный руль и подлокотник.</div>
+              </div>
+              <div class="srv-time">1–3 часа</div>
+              <div class="srv-price">от 2 000 ₽</div>
+              <a href="https://t.me/zhuk1313?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%BD%D1%83%D0%B6%D0%BD%D0%B0%20%D0%BB%D0%BE%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D1%85%D0%B8%D0%BC%D1%87%D0%B8%D1%81%D1%82%D0%BA%D0%B0" target="_blank" rel="noopener" class="srv-link">Уточнить →</a>
+            </div>
+
+            <div class="price-row">
+              <div>
+                <div class="srv-name">Предпродажная подготовка</div>
+                <div class="srv-desc">Приводим в порядок салон, пластик, стёкла и запах, при необходимости освежаем кузов. Машина уходит быстрее и без лишнего торга.</div>
+              </div>
+              <div class="srv-time">1 день</div>
+              <div class="srv-price">от 11 000 ₽</div>
+              <a href="https://t.me/zhuk1313?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%BF%D1%80%D0%B5%D0%B4%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%BD%D0%B0%D1%8F%20%D0%BF%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BA%D0%B0" target="_blank" rel="noopener" class="srv-link">Уточнить →</a>
+            </div>
+          </div>
+
+          <!-- Group 3: Exterior -->
+          <div class="price-block">
+            <div class="price-block-head">
+              <h3>Кузов и оптика</h3>
+              <span class="price-block-tag">Полировка и защита</span>
+            </div>
+
+            <div class="price-row">
+              <div>
+                <div class="srv-name">Полировка кузова</div>
+                <div class="srv-desc">Убираем паутинку после моек, мелкие царапины от веток и помутнение лака. Подбираем связку паст под состояние ЛКП.</div>
+              </div>
+              <div class="srv-time">1–2 дня</div>
+              <div class="srv-price">от 12 000 ₽</div>
+              <a href="https://t.me/zhuk1313?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D1%81%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D0%B1%D1%83%D0%B4%D0%B5%D1%82%20%D1%81%D1%82%D0%BE%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BE%D0%BB%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0%20%D0%BA%D1%83%D0%B7%D0%BE%D0%B2%D0%B0%3F" target="_blank" rel="noopener" class="srv-link">Оценить →</a>
+            </div>
+
+            <div class="price-row">
+              <div>
+                <div class="srv-name">Защитное покрытие (керамика / воск)</div>
+                <div class="srv-desc">Наносим после полировки, чтобы кузов меньше царапался на мойках, лучше отталкивал грязь и проще отмывался от реагентов.</div>
+              </div>
+              <div class="srv-time">4–6 часов</div>
+              <div class="srv-price">от 8 000 ₽</div>
+              <a href="https://t.me/zhuk1313?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%BA%D0%B5%D1%80%D0%B0%D0%BC%D0%B8%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%BA%D1%83%D0%B7%D0%BE%D0%B2" target="_blank" rel="noopener" class="srv-link">Уточнить →</a>
+            </div>
+
+            <div class="price-row">
+              <div>
+                <div class="srv-name">Полировка фар</div>
+                <div class="srv-desc">Снимаем жёлтый налёт и помутнение, возвращаем нормальный ближний свет. При желании закроем защитой, чтобы не мутнели снова.</div>
+              </div>
+              <div class="srv-time">1 час</div>
+              <div class="srv-price">от 2 000 ₽</div>
+              <a href="https://t.me/zhuk1313?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%BD%D1%83%D0%B6%D0%BD%D0%B0%20%D0%BF%D0%BE%D0%BB%D0%B8%D1%80%D0%BE%D0%B2%D0%BA%D0%B0%20%D1%84%D0%B0%D1%80" target="_blank" rel="noopener" class="srv-link">Записаться →</a>
+            </div>
+          </div>
+        </div>
+
+        <p class="price-footnote">
+          Не знаете, что именно нужно под вашу задачу? Просто напишите в Telegram, что случилось с машиной — подскажем по делу и без лишних услуг.
+        </p>
+      </div>
+    </section>
+
+    <!-- Odors explanation (Dark band) -->
+    <section class="section section-dark" id="odors">
+      <div class="container">
+        <div class="section-head">
+          <h2>Почему озон и сухой туман, а не «ёлочка» с заправки</h2>
+          <p class="section-desc">
+            Обычные ароматизаторы просто смешиваются с вонью, и через день в салоне становится ещё хуже. Вот как это работает на практике.
+          </p>
+        </div>
+
+        <div class="odor-grid">
+          <div class="odor-card">
+            <div class="odor-num">01 / ОЗОНИРОВАНИЕ</div>
+            <h3>Убивает источник запаха</h3>
+            <p>
+              Генератор нагоняет в закрытый салон озон, параллельно гоняем печку на рециркуляции. Газ залезает в испаритель кондиционера и поролон сидений, разрушая плесень, бактерии и молекулы дыма. После проветривания остаётся просто чистый воздух.
+            </p>
+          </div>
+
+          <div class="odor-card">
+            <div class="odor-num">02 / СУХОЙ ТУМАН</div>
+            <h3>Добирается туда, куда не достать тряпкой</h3>
+            <p>
+              Мелкий сухой дым проникает в зазоры панелей, вентиляцию, обшивку потолка и багажника. Никакой сырости и пятен на ткани не остаётся. Хорошо работает как финиш после химчистки или чтобы убрать лёгкий посторонний запах.
+            </p>
+          </div>
+
+          <div class="odor-card">
+            <div class="odor-num">03 / ЧЕСТНО ПРО РЕЗУЛЬТАТ</div>
+            <h3>Если пролили молоко — сначала моем</h3>
+            <p>
+              Не обещаем чудес там, где их не бывает. Если под ковролин ушла лужа молока, рыбы или бензина, один озон проблему не закроет — источник продолжит фонить. В таких случаях сразу говорим, что сначала локально вымываем грязь, а потом уже добиваем озоном.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Works -->
+    <section class="section" id="works">
+      <div class="container">
+        <div class="section-head">
+          <h2>Примеры работ</h2>
+          <p class="section-desc">
+            Чужие стоковые фотки спорткаров сюда ставить не стали — вместо них загрузим ваши реальные «до / после» с телефона.
+          </p>
+        </div>
+
+        <div class="works-grid">
+          <div class="work-card">
+            <div class="work-media">
+              <span class="work-badge">ДО / ПОСЛЕ</span>
+              <div class="work-placeholder-txt">Место под ваше фото: химчистка светлого салона или сидений</div>
+            </div>
+            <div class="work-body">
+              <div class="work-title">Химчистка салона с выведением пятен</div>
+              <div class="work-meta">Убрали застарелые разводы на ткани, почистили пластик и ковролин</div>
+            </div>
+          </div>
+
+          <div class="work-card">
+            <div class="work-media">
+              <span class="work-badge">ОЗОН + ЧИСТКА</span>
+              <div class="work-placeholder-txt">Место под ваше фото: потолок и салон после курящего владельца</div>
+            </div>
+            <div class="work-body">
+              <div class="work-title">Убрали запах сигарет и жёлтый налёт</div>
+              <div class="work-meta">Полная чистка потолка, озонирование системы вентиляции и сухой туман</div>
+            </div>
+          </div>
+
+          <div class="work-card">
+            <div class="work-media">
+              <span class="work-badge">КУЗОВ</span>
+              <div class="work-placeholder-txt">Место под ваше фото: полировка капота или двери под лампой</div>
+            </div>
+            <div class="work-body">
+              <div class="work-title">Восстановительная полировка кузова</div>
+              <div class="work-meta">Сняли мойковую паутинку и притёртости, закрыли защитным составом</div>
+            </div>
+          </div>
+
+          <div class="work-card">
+            <div class="work-media">
+              <span class="work-badge">ОПТИКА</span>
+              <div class="work-placeholder-txt">Место под ваше фото: мутные фары до и прозрачные после</div>
+            </div>
+            <div class="work-body">
+              <div class="work-title">Полировка помутневших фар</div>
+              <div class="work-meta">Работа заняла около часа, свет на трассе перестал рассеиваться</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Как проходит запись и работа</h2>
+          <p class="section-desc">
+            Без долгих созвонов и скрытых доплат в конце дня.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h3>Кидаете фото в ТГ</h3>
+            <p>Присылаете 2–3 снимка салона, кузова или просто описываете запах, от которого нужно избавиться.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h3>Фиксируем цену и время</h3>
+            <p>Сразу говорим, сколько займёт работа и во сколько выйдет. Подбираем удобное окно в боксе.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h3>Делаем машину</h3>
+            <p>Если в процессе вылезет скрытая проблема, сначала скидываем фото и согласуем с вами.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">04</div>
+            <h3>Приёмка и оплата</h3>
+            <p>Осматриваете салон и кузов при нормальном освещении, проверяете, что всё ок, и только потом платите.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>Частые вопросы</h2>
+          <p class="section-desc">
+            Коротко о том, что обычно спрашивают перед записью.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span>После химчистки салон отдаёте сырым или сухим?</span>
+              <span class="faq-plus">+</span>
+            </summary>
+            <div class="faq-answer">
+              Отдаём сухим. После экстрактора просушиваем сиденья и ковролин в боксе, чтобы не садиться на мокрую ткань и чтобы внутри потом не появилась сырость. Поэтому на полную химчистку обычно закладываем день.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Сколько держится эффект от озонирования?</span>
+              <span class="faq-plus">+</span>
+            </summary>
+            <div class="faq-answer">
+              Если сам источник запаха убран (например, поменяли салонный фильтр и вычистили грязь), запах не возвращается вообще. Озон его не перекрывает, а окисляет. Если же продолжать курить в машине или ездить со старым мокрым фильтром — запах, понятно, появится снова.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Безопасны ли сухой туман и озон для детей и животных?</span>
+              <span class="faq-plus">+</span>
+            </summary>
+            <div class="faq-answer">
+              Да. После обработки мы обязательно проветриваем машину, озон быстро распадается обратно в обычный кислород. Можно спокойно садиться и ехать сразу после выдачи.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Сиденья при химчистке обязательно снимаете?</span>
+              <span class="faq-plus">+</span>
+            </summary>
+            <div class="faq-answer">
+              По ситуации. Если под креслами пролито что-то серьёзное или сильная грязь — лучше снять, чтобы нормально вымыть ковролин. Если загрязнение обычное, хватает разбора по минимуму без лишнего вмешательства в электрику.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacts -->
+    <section class="section section-dark" id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <h2>Связаться и прикинуть цену</h2>
+          <p class="section-desc">
+            Быстрее всего отвечаем в Telegram — туда удобно сразу закинуть фото.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-box">
+            <div class="contact-list">
+              <div>
+                <div class="contact-row-label">Телефон</div>
+                <div class="contact-row-val"><a href="tel:+79514512588">+7 (951) 451-25-88</a></div>
+              </div>
+
+              <div>
+                <div class="contact-row-label">Telegram (оценка по фото)</div>
+                <div class="contact-row-val"><a href="https://t.me/zhuk1313" target="_blank" rel="noopener">@zhuk1313</a></div>
+              </div>
+
+              <div>
+                <div class="contact-row-label">Город и адрес</div>
+                <div class="contact-row-val">Челябинск <span style="font-size:14px; font-weight:500; color:#A4A8B0;">(подставим точный адрес бокса и график)</span></div>
+              </div>
+
+              <div>
+                <div class="contact-row-label">Отзывы и маршрут</div>
+                <div class="contact-row-val">
+                  <a href="https://2gis.com/firm/70000001115434496" target="_blank" rel="noopener" style="text-decoration: underline; text-underline-offset: 4px;">Карточка БролДетейл в 2ГИС →</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-btns">
+              <a href="https://t.me/zhuk1313" target="_blank" rel="noopener" class="btn btn-primary">Написать в Telegram</a>
+              <a href="https://wa.me/79514512588" target="_blank" rel="noopener" class="btn btn-ghost-dark">Написать в WhatsApp</a>
+            </div>
+          </div>
+
+          <div class="quick-form">
+            <h3>Сразу перейти в диалог</h3>
+            <p>Напишите марку машины и что беспокоит — кнопка перекинет готовое сообщение в Telegram.</p>
+
+            <div class="field">
+              <label for="carModel">Марка и модель авто</label>
+              <input type="text" id="carModel" placeholder="Например: Kia Rio, Tiguan, Camry">
+            </div>
+
+            <div class="field">
+              <label for="taskText">Что нужно сделать</label>
+              <textarea id="taskText" placeholder="Например: запах сигарет после прошлого владельца, или химчистка сидений"></textarea>
+            </div>
+
+            <button type="button" class="btn btn-primary" style="width: 100%;" id="directTgBtn">
+              Открыть Telegram с сообщением
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>БролДетейл · Челябинск · +7 (951) 451-25-88</div>
+      <div>Черновик сайта — адрес, прайс и ваши реальные фото подставим перед запуском</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const carBtns = document.querySelectorAll('#carClassGroup .seg-btn');
+      const serviceRows = document.querySelectorAll('#serviceChecks .check-row');
+      const priceEl = document.getElementById('calcPrice');
+      const timeEl = document.getElementById('calcTime');
+      const submitBtn = document.getElementById('calcSubmitBtn');
+
+      let currentMult = 1;
+      let currentCar = 'Седан / хэтчбек';
+
+      function formatRub(val) {
+        const rounded = Math.round(val / 100) * 100;
+        return rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      }
+
+      function updateCalc() {
+        let total = 0;
+        let totalHours = 0;
+        const selectedNames = [];
+
+        serviceRows.forEach(row => {
+          if (row.classList.contains('checked')) {
+            const base = parseInt(row.dataset.price, 10);
+            const id = row.dataset.id;
+            const hrs = parseInt(row.dataset.hours, 10);
+            // Для фар и сухого тумана коэффициент класса авто не накручиваем сильно
+            const mult = (id === 'lights' || id === 'fog' || id === 'ozone') ? 1 : currentMult;
+            total += base * mult;
+            totalHours += hrs;
+            selectedNames.push(row.dataset.name.toLowerCase());
+          }
+        });
+
+        if (selectedNames.length === 0) {
+          priceEl.textContent = 'Выберите услугу';
+          timeEl.textContent = '—';
+          submitBtn.href = 'https://t.me/zhuk1313';
+          return;
+        }
+
+        priceEl.textContent = 'от ' + formatRub(total) + ' ₽';
+
+        if (totalHours <= 1) {
+          timeEl.textContent = '~ 40–60 мин';
+        } else if (totalHours <= 4) {
+          timeEl.textContent = '~ ' + totalHours + ' ч';
+        } else if (totalHours <= 10) {
+          timeEl.textContent = '~ 1 день';
+        } else {
+          timeEl.textContent = '1–2 дня';
+        }
+
+        const msg = 'Привет! Прикидывал на сайте: ' + currentCar + ' — ' + selectedNames.join(', ') + '. Подскажите точнее по цене и когда можно заехать?';
+        submitBtn.href = 'https://t.me/zhuk1313?text=' + encodeURIComponent(msg);
+      }
+
+      carBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          carBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentMult = parseFloat(btn.dataset.mult);
+          currentCar = btn.dataset.name;
+          updateCalc();
+        });
+      });
+
+      serviceRows.forEach(row => {
+        row.addEventListener('click', () => {
+          row.classList.toggle('checked');
+          updateCalc();
+        });
+      });
+
+      updateCalc();
+
+      // Direct TG form
+      const directBtn = document.getElementById('directTgBtn');
+      directBtn.addEventListener('click', () => {
+        const car = document.getElementById('carModel').value.trim();
+        const task = document.getElementById('taskText').value.trim();
+        let text = 'Привет! Пишу с сайта по поводу детейлинга.';
+        if (car || task) {
+          text = 'Привет! ' + (car ? 'Машина: ' + car + '. ' : '') + (task ? 'Задача: ' + task : 'Хочу уточнить по цене.');
+        }
+        window.open('https://t.me/zhuk1313?text=' + encodeURIComponent(text), '_blank', 'noopener');
+      });
+    })();
+  </script>
+</body>
+</html>
